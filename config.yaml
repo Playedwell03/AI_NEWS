@@ -10,6 +10,6 @@ sources:
   - name: Ars Technica AI
     url: https://arstechnica.com/tag/ai/feed/
 
-summarizer: gemini
+summarizer: ollama
 publishers:
   - discord

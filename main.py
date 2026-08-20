@@ -11,12 +11,14 @@ import state
 from collectors.rss import RSSCollector
 from publishers.discord import DiscordPublisher
 from summarizer.gemini import GeminiSummarizer
+from summarizer.ollama import OllamaSummarizer
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
 logger = logging.getLogger(__name__)
 
 SUMMARIZERS = {
     "gemini": lambda: GeminiSummarizer(api_key=_require_env("GEMINI_API_KEY")),
+    "ollama": lambda: OllamaSummarizer(),
 }
 
 PUBLISHERS = {
