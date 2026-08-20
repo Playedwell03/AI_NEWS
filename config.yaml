@@ -1,0 +1,15 @@
+sources:
+  - name: TechCrunch AI
+    url: https://techcrunch.com/category/artificial-intelligence/feed/
+  - name: VentureBeat AI
+    url: https://venturebeat.com/category/ai/feed
+  - name: The Verge AI
+    url: https://www.theverge.com/rss/ai-artificial-intelligence/index.xml
+  - name: MIT Technology Review
+    url: https://www.technologyreview.com/feed/
+  - name: Ars Technica AI
+    url: https://arstechnica.com/tag/ai/feed/
+
+summarizer: gemini
+publishers:
+  - discord
