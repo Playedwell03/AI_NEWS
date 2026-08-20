@@ -24,5 +24,5 @@ class OllamaSummarizer(Summarizer):
         prompt = PROMPT_TEMPLATE.format(
             title=article.title, body=article.summary_source_text
         )
-        response = ollama.generate(model=self.model, prompt=prompt)
+        response = ollama.generate(model=self.model, prompt=prompt, think=False)
         return response.response.strip()
