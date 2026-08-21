@@ -8,6 +8,7 @@ import os
 import yaml
 
 import state
+from enrich import fetch_full_text
 from collectors.rss import RSSCollector
 from publishers.discord import DiscordPublisher
 from summarizer.gemini import GeminiSummarizer
@@ -50,6 +51,10 @@ def main() -> None:
 
     items = []
     for article in articles:
+        full_text = fetch_full_text(article.url)
+        if full_text:
+            article.summary_source_text = full_text
+
         try:
             summary = summarizer.summarize(article)
         except Exception:

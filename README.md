@@ -4,10 +4,12 @@ RSS로 AI 뉴스를 수집하고, 로컬 Ollama로 요약해 Discord에 자동 �
 
 ## 준비
 
-1. [Ollama](https://ollama.com) 설치 후 모델 받기:
+1. [Ollama](https://ollama.com) 설치 후 모델 받고, 서비스로 상시 실행 등록:
    ```bash
    ollama pull qwen3.5:9b
+   brew services start ollama
    ```
+   **주의:** `ollama serve &`처럼 터미널에서 직접 백그라운드로 띄우면 macOS의 App Nap에 의해 스로틀링되어 요약 하나에 수십 배 느려질 수 있음(실제로 기사당 몇 초 걸릴 게 10분 이상 걸리는 문제를 겪었음). 반드시 `brew services`로 등록할 것.
 2. Discord 채널 설정 → 연동 → 웹훅에서 `DISCORD_WEBHOOK_URL` 생성
 3. 파이썬 가상환경 및 의존성 설치:
    ```bash
@@ -32,7 +34,6 @@ tail -f launchd/daily.log
 ## 수동 실행
 
 ```bash
-ollama serve &   # Ollama 서버가 안 떠있다면
 export DISCORD_WEBHOOK_URL=...
 .venv/bin/python main.py
 ```
